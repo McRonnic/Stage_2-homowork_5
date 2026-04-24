@@ -32,9 +32,8 @@ const fwConfig = {
     _timeout: 5000,
 
     set timeout(value) {
-        if (value < 0 || !Number(value)) {
+        if (value < 0 || typeof(value) !== 'number') {
             throw new Error('Некорректный таймаут')
-            return;
         }
         this._timeout = value;
     },
@@ -50,9 +49,7 @@ console.log(fwConfig.timeout)
 
 //Задание 4
 class BasePage {
-    constructor() {
-        this.environment = 'QA'
-    }
+       static environment = 'QA'
 
     open(url) {
         console.log(` Открываю страницу: ${url} на окружении ${this.environment}`)
@@ -81,4 +78,5 @@ class LoginPage extends BasePage {
 const page = new LoginPage();
 page.open('https://test.com/login');
 page.fillFrom('admin', '12345');
-//console.log(page.#passwordInput);
+
+
